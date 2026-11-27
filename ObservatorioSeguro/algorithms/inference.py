@@ -18,5 +18,16 @@ def forward_chain(kb):
       con las variables reemplazadas por los valores de la sustitución.
     """
     # TODO: Add your code here
-    raise NotImplementedError
+    facts = list(kb.facts)  # copia: kb no se modifica
+    while True:
+        new = []
+        # facts no cambia durante la ronda: solo se usan los hechos del inicio.
+        for rule in kb.rules:
+            for substitution, _ in match_premises(rule.premises, facts):
+                conclusion = substitute(rule.conclusion, substitution)
+                if conclusion not in facts and conclusion not in new:
+                    new.append(conclusion)
+        if not new:  # punto fijo
+            return tuple(facts)
+        facts.extend(new)
     # FIN DEL BLOQUE DEL ESTUDIANTE
